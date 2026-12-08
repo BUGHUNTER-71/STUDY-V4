@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#151f38">
+<meta name="description" content="SSC ২০২৭ — ৫৩ দিনের রুটিন ট্র্যাকার। টপিক টিক দাও, ফ্ল্যাশকার্ড ও রিভিশন দিয়ে পড়া পাকা করো, অগ্রগতি সেভ করো।">
+<title>Mission Comeback — SSC রুটিন ট্র্যাকার</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d9532b'/%3E%3Cstop offset='1' stop-color='%23f0913f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">🎯</div>
+    <div>
+      <h1>Mission <b>Comeback</b></h1>
+      <p class="sub" id="subtitle">SSC ২০২৭ • ৫৩ দিনের রুটিন • v3.2</p>
+    </div>
+  </div>
+  <div class="headright">
+    <span class="pill clock" id="clock">--:--</span>
+    <span class="pill fire" id="pillStreak" title="টানা পড়ার দিন">🔥 <b>০</b></span>
+    <span class="pill good" id="pillPct" title="মোট অগ্রগতি">🎯 <b>০%</b></span>
+    <span class="pill warm" id="pillDay">Day ১ / ৫৩</span>
+    <button class="iconbtn" data-act="palette" title="দ্রুত খোঁজো (Ctrl+K)" aria-label="দ্রুত খোঁজো">⌘</button>
+    <button class="iconbtn" data-act="dnd" title="Do Not Disturb — শুধু টাইমার" aria-label="Do Not Disturb">🔕</button>
+    <button class="iconbtn" data-act="theme" title="থিম বদলাও" aria-label="থিম বদলাও">🌙</button>
+  </div>
+</header>
+
+<div class="savebar">
+  <div class="savebar-in">
+    <div class="sstat" id="saveStatus"><span class="dot"></span> স্বয়ংক্রিয় সেভ চালু</div>
+    <div class="btns">
+      <button class="btn primary" data-act="save">💾 সেভ</button>
+      <button class="btn" id="folderBtn" data-act="folder">📁 ফোল্ডার</button>
+      <button class="btn" data-act="export">⬇ Export</button>
+      <button class="btn" data-act="import">⬆ Import</button>
+    </div>
+  </div>
+</div>
+
+<nav class="tabs" id="tabs" aria-label="মূল মেনু">
+  <button data-tab="today" class="on">🏠 আজ</button>
+  <button data-tab="routine">🗓️ রুটিন</button>
+  <button data-tab="subjects">📚 বিষয়</button>
+  <button data-tab="cards">🎴 ফ্ল্যাশকার্ড</button>
+  <button data-tab="focus">⏳ ফোকাস</button>
+  <button data-tab="revision">🔁 রিভিশন</button>
+  <button data-tab="stats">📈 পরিসংখ্যান</button>
+  <button data-tab="notes">📝 নোট</button>
+  <button data-tab="settings">⚙️ সেটিংস</button>
+</nav>
+
+<main id="view"></main>
+
+<nav class="bottomnav" id="bottomnav" aria-label="দ্রুত মেনু">
+  <button data-tab="today" class="on"><span class="bi">🏠</span>আজ</button>
+  <button data-tab="routine"><span class="bi">🗓️</span>রুটিন</button>
+  <button data-tab="subjects"><span class="bi">📚</span>বিষয়</button>
+  <button data-tab="cards"><span class="bi">🎴</span>কার্ড</button>
+  <button data-act="more"><span class="bi">⋯</span>আরও</button>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="confetti" aria-hidden="true"></div>
+<div id="cardOverlay" hidden></div>
+<div id="moreRoot"></div>
+<div id="paletteRoot"></div>
+<div id="modalRoot"></div>
+
+<div class="miniTimer" id="miniTimer" hidden>
+  <span class="pulse"></span>
+  <span class="mtxt" id="miniTimerText">টাইমার</span>
+  <span class="mtime" id="miniTimerTime">০০:০০:০০</span>
+  <button data-act="miniStop" title="থামাও" aria-label="টাইমার থামাও">✕</button>
+</div>
+
+<div class="dnd" id="dnd" hidden>
+  <span class="badgeDnd">Do Not Disturb</span>
+  <div class="dndtopic" id="dndTopic">এখন শুধু একটা টপিক — ফোন উল্টো রাখো</div>
+  <div class="clockDnd" id="dndClock">২৫:০০</div>
+  <div class="dndpresets" id="dndPresets"></div>
+  <div class="dndsub">নোটিফিকেশন বন্ধ। টাইমার শেষ হলে সেশন যোগ হবে{লিংক করা টপিকে সময়ও যোগ হবে}।</div>
+  <div class="dndbtns">
+    <button class="btn primary" id="dndToggle" data-act="dndStart">▶ শুরু করো</button>
+    <button class="btn" data-act="dndReset">↺ রিসেট</button>
+    <button class="btn" data-act="dndClose">✕ বন্ধ করো</button>
+  </div>
+  <div class="quotebox" id="dndQuote">“তুমি আজ যা করবে, তাই আগামীকালের তুমি।”</div>
+  <div class="now" id="dndNow"></div>
+</div>
+
+<input type="file" id="fileImport" accept="application/json,.json" hidden>
+
+<script>
+/*__SEED__*/
+/*__APP__*/
+</script>
+</body>
+</html>

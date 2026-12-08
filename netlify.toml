@@ -1,0 +1,13 @@
+# Netlify configuration — static single-file app
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/routine.pdf"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
